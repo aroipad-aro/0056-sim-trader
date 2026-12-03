@@ -400,7 +400,16 @@ def simulate(payload, intraday=None, overnight=None, now=None, stage='all'):
 def main():
     parser = argparse.ArgumentParser(description='0056 三段模擬交易')
     parser.add_argument('--stage', choices=['close', 'premarket', 'open', 'all'], default='all')
+    parser.add_argument('--render-only', action='store_true', help='使用既有 state.json 重新產頁，不更新行情或計算結果')
     args = parser.parse_args()
+    if args.render_only:
+        # 純版面修改沿用既有結果，避免重新抓行情改變交易與收益。
+        state = json.loads((ROOT / 'data' / 'state.json').read_text(encoding='utf-8'))
+        template = (ROOT / 'page.html').read_text(encoding='utf-8')
+        embedded = json.dumps(state, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
+        (ROOT / 'index.html').write_text(template.replace('__STATE__', embedded), encoding='utf-8')
+        print('已使用既有資料重新產生 index.html；交易與收益不變。')
+        return
     now = datetime.now(TZ)
     # 各階段均更新已收盤日線與當日配息事件，避免除息日早上漏調整停損。
     payload = load_prices(now)
