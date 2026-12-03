@@ -1,0 +1,34 @@
+name: 更新 0056 模擬操盤室
+on:
+  schedule:
+    - cron: '45 0 * * 1-5'
+    - cron: '35 1 * * 1-5'
+    - cron: '30 6 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-0056
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 重跑模擬
+        run: python sim.py
+      - name: 有變更才存回 main
+        shell: bash
+        run: |
+          git add data/prices.json data/intraday_0056.json data/overnight.json data/state.json index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '更新 0056 三段模擬'
+            git push origin HEAD:main
+          fi
