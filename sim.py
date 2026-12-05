@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-START = '2026-09-08'
+START = '2026-12-05'
 INITIAL_CASH = 60000.0
 FEE_RATE = 0.001425
 MIN_FEE = 1.0
@@ -302,6 +302,12 @@ def next_weekday(day):
     return target.isoformat()
 
 
+def initial_equity():
+    """開帳後尚無交易日時，只顯示本金基準，不回放開帳前的交易。"""
+    return dict(date=START, cash=INITIAL_CASH, market_value=0.0, assets=INITIAL_CASH,
+                realized_pnl=0.0, unrealized_pnl=0.0, dividends=0.0)
+
+
 def simulate(payload, intraday=None, overnight=None, now=None, stage='all'):
     now = now or datetime.now(TZ)
     intraday, overnight = intraday or {}, overnight or {}
@@ -378,13 +384,13 @@ def simulate(payload, intraday=None, overnight=None, now=None, stage='all'):
                 signals.append(copy.deepcopy(analyses[target]))
             previous = day
     if not history:
-        raise ValueError('尚無模擬期間資料')
+        history.append(initial_equity())
     last = history[-1]
     mark = by_date[last['date']]['close'] if last['date'] in by_date else bars[last['date']]['close'] if last['date'] in bars else days[-1]['close']
     gross_pnl = money(sum(r['gross_pnl'] for r in closed) + ((mark-position['price'])*position['shares'] if position else 0))
     summary = dict(last, gross_pnl=gross_pnl, initial_cash=INITIAL_CASH, total_pnl=money(last['assets']-INITIAL_CASH), return_pct=(last['assets']/INITIAL_CASH-1)*100, closed_trades=len(closed), trade_count=sum(r['action'] in ('買','賣') for r in fills), win_rate=sum(r['total_pnl']>0 for r in closed)/len(closed)*100 if closed else None)
     latest = days[-1]
-    target = next_weekday(latest['date'])
+    target = max(next_weekday(latest['date']), next_weekday((date.fromisoformat(START) - timedelta(days=1)).isoformat()))
     # 開盤後但收盤前，以今日交易日的三段流程顯示；收盤後切換到下一日。
     if sessions and sessions[-1]['date'] > latest['date']:
         target = sessions[-1]['date']

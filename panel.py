@@ -202,6 +202,8 @@ def replay(name, days, intraday, overnight, now, timeline):
                 pending = '買'
             views[target] = close_view(name, day, levels, position, pending)
             before, previous = previous, day
+    if not equity:
+        equity.append(sim.initial_equity())
     last = equity[-1]
     summary = dict(last, return_pct=(last['assets']/sim.INITIAL_CASH-1)*100, trade_count=sum(r['action'] in ('買', '賣') for r in records), closed_trades=len(closed), win_rate=sum(r['total_pnl']>0 for r in closed)/len(closed)*100 if closed else None)
     target = timeline['target_date']

@@ -21,11 +21,33 @@ def replay(name, rows, bars, score=0, events=None):
     intraday = {str(i):dict(date=d, time='09:00', available_at=d+'T09:30:00+08:00', open=c, close=c, low=l, high=c+1) for i,(d,c,l) in enumerate(bars)}
     pre = dict(ready=True, score=score, reason='測試隔夜資料')
     timeline = dict(events=events or {}, target_date=sim.next_weekday(rows[-1]['date']))
-    with patch.object(sim, 'premarket', return_value=pre):
+    with patch.object(sim, 'premarket', return_value=pre), patch.object(sim, 'START', '2026-09-08'):
         return panel.replay(name, rows, intraday, {}, datetime(2026,9,15,15,tzinfo=sim.TZ), timeline)
 
 
 class PanelTests(unittest.TestCase):
+    def test_reset_keeps_cash_and_excludes_old_trades(self):
+        now = datetime(2026, 12, 5, 13, tzinfo=sim.TZ)
+        payload = sim.read_cache('prices', {})
+        bars = sim.read_cache('intraday_0056', {})
+        overnight = sim.read_cache('overnight', {})
+        original = copy.deepcopy(payload)
+        state = sim.simulate(payload, bars, overnight, now)
+        result = panel.build_panel(state, payload, bars, overnight, now)
+        self.assertEqual(payload, original)
+        self.assertEqual(state['start'], '2026-12-05')
+        self.assertEqual(state['timeline']['target_date'], '2026-12-07')
+        self.assertEqual(state['fills'], [])
+        for account in result['accounts'].values():
+            self.assertIsNone(account['position'])
+            self.assertEqual(account['records'], [])
+            self.assertEqual(account['summary']['cash'], 60000)
+            self.assertEqual(account['summary']['assets'], 60000)
+            for key in ('market_value', 'realized_pnl', 'unrealized_pnl', 'dividends',
+                        'return_pct', 'trade_count', 'closed_trades'):
+                self.assertEqual(account['summary'][key], 0)
+            self.assertEqual(account['equity'], [sim.initial_equity()])
+
     def test_gpt_three_gates(self):
         levels = dict(l2=40, retest=40.2, ceiling=40.32)
         base = dict(low=40, close=40.2)
