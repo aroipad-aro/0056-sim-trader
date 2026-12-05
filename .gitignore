@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 驗收截圖保留本機，不放入版本庫。
+work/v4_desktop.png
+work/v4_mobile.png

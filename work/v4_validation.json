@@ -1,0 +1,15 @@
+{
+  "same_input_original_vs_modified": {
+    "records": true,
+    "summary": true,
+    "equity": true
+  },
+  "delivered_vs_start": {
+    "records": true,
+    "summary": true,
+    "equity": true
+  },
+  "stage_all": "成功；來源修訂舊 K，交付保留原行情快照",
+  "tests": 11,
+  "notes_copied": true
+}

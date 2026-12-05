@@ -25,7 +25,7 @@ jobs:
       - name: 有變更才存回 main
         shell: bash
         run: |
-          git add data/prices.json data/intraday_0056.json data/overnight.json data/state.json index.html
+          git add data/prices.json data/intraday_0056.json data/overnight.json data/state.json data/panel.json index.html
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

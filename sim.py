@@ -402,12 +402,14 @@ def main():
     parser.add_argument('--stage', choices=['close', 'premarket', 'open', 'all'], default='all')
     parser.add_argument('--render-only', action='store_true', help='使用既有 state.json 重新產頁，不更新行情或計算結果')
     args = parser.parse_args()
+    from panel import write_panel
     if args.render_only:
         # 純版面修改沿用既有結果，避免重新抓行情改變交易與收益。
         state = json.loads((ROOT / 'data' / 'state.json').read_text(encoding='utf-8'))
         template = (ROOT / 'page.html').read_text(encoding='utf-8')
         embedded = json.dumps(state, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
-        (ROOT / 'index.html').write_text(template.replace('__STATE__', embedded), encoding='utf-8')
+        panel = write_panel(state, read_cache('prices', {}), read_cache('intraday_0056', {}), read_cache('overnight', {}))
+        (ROOT / 'index.html').write_text(template.replace('__STATE__', embedded).replace('__PANEL__', panel), encoding='utf-8')
         print('已使用既有資料重新產生 index.html；交易與收益不變。')
         return
     now = datetime.now(TZ)
@@ -418,7 +420,8 @@ def main():
     state = simulate(payload, intraday, overnight, now, args.stage)
     template = (ROOT / 'page.html').read_text(encoding='utf-8')
     embedded = json.dumps(state, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
-    html = template.replace('__STATE__', embedded)
+    panel = write_panel(state, payload, intraday, overnight, now)
+    html = template.replace('__STATE__', embedded).replace('__PANEL__', panel)
     (ROOT / 'data').mkdir(exist_ok=True)
     for name, value in [('prices', payload), ('intraday_0056', intraday), ('overnight', overnight), ('state', state)]:
         (ROOT / 'data' / f'{name}.json').write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')

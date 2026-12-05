@@ -1,4 +1,4 @@
-# 0056 模擬操盤室 v3
+# 0056 模擬操盤室 v4
 
 本金 60,000 元、單一標的 0056；這是模擬，非真實下單或投資建議。接續 v1，保留圖表、三段流程與收益卡，改用零股及整元費稅。
 
@@ -46,3 +46,18 @@ python3 work/check_browser.py        # 需已安裝 Playwright／Chromium
 紀錄只列買、賣、配息、取消；收盤有交易傾向但 09:30 未成交時列取消，每日單純觀望不列。空紀錄顯示「尚無成交」。買賣標示順勢／反彈，點選可讀三段依據；三段時間軸的收盤日期取實際分析日。
 
 work/codex回報.md 為 v3 精簡回報；work/手算驗收_v3.json 保存零股費稅手算，work/驗收明細.json 保存桌機與手機瀏覽器檢查。v2 驗收檔保留作歷史參考。
+
+## v4 三方會診
+
+`panel.py` 共用 `sim.py` 的整元費稅、跳動單位、含息還原與隔夜資料算法，產生 `data/panel.json`。GPT、Manus、Claude 各有 60,000 元獨立紙上帳戶；Claude 直接取既有 state 的交易、摘要與曲線。`python3 sim.py --render-only` 會依既有行情重算會診並重新嵌入頁面，state.json 保持原樣。
+
+GPT 每次至多 400 股，檢查回測、彈回及最高限價；盤前試撮價改用隔夜分數。GPT 的停利／停損為派工單指定的補充規則。Manus 使用 Wilder RSI14、MACD(12,26,9)，EMA 以第一筆含息收盤初始化；第二段解讀為之後任一收盤日完整進場條件仍成立，且收盤及 09:30 成交價均不得低於均價。隔夜偏弱或缺 K 時，Manus 的進場委託延後保留，出場優先，第二段仍須完整條件成立。不以 RSI 偏弱單獨賣出。
+
+三段文字保存在各帳戶的 sessions，close 為前一收盤日的分析、premarket 與 open 為當日流程；closes 額外保留每個交易日盤後分析。current 顯示現階段與下一步，與原操盤室時間軸同步。原話從 `data/notes/YYYY-MM-DD_gpt.md`、`YYYY-MM-DD_manus.md` 各取檔名日期最新一份，逐字嵌入，不執行 Markdown 或 HTML。
+
+```sh
+python3 work/test_panel.py          # 策略、費稅、缺資料、配息、時序隔離驗收
+python3 work/check_v4_browser.py    # 需 Playwright 與 Chromium；1440／390 截圖
+```
+
+此次 `--stage all` 已成功執行，資料源修訂了舊 K 的依據及最新日線範圍；相同抓取資料改前／改後的 records、summary、equity 完全相同。為保留使用者既有結果，交付採開工前的行情與 state 快照，再以 `--render-only` 產頁；三帳戶皆用同一份該快照回放。驗收證據在 `work/v4_validation.json`，簡報在 `work/codex回報_v4.md`。

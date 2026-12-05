@@ -1,0 +1,16 @@
+[
+  {
+    "viewport": 1440,
+    "errors": [],
+    "cards": 3,
+    "chart": true,
+    "horizontal_overflow": false
+  },
+  {
+    "viewport": 390,
+    "errors": [],
+    "cards": 3,
+    "chart": true,
+    "horizontal_overflow": false
+  }
+]
