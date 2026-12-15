@@ -1,7 +1,7 @@
 {
   "start": "2026-12-05",
   "as_of": "2026-12-11",
-  "valuation_date": "2026-12-14",
+  "valuation_date": "2026-12-15",
   "source": "Yahoo Finance chart API",
   "warnings": [],
   "daily": [
@@ -7916,12 +7916,91 @@
       },
       "signal_date": "2026-12-11",
       "side": "買"
+    },
+    {
+      "date": "2026-12-15",
+      "action": "取消",
+      "price": 43.61,
+      "shares": 0,
+      "type": "反彈",
+      "amount": null,
+      "pnl": null,
+      "reason": "三段條件未同時符合，維持現金或原持倉",
+      "time": "09:30",
+      "basis": {
+        "date": "2026-12-15",
+        "close": {
+          "date": "2026-12-11",
+          "side": "買",
+          "type": "反彈",
+          "bias": "偏多",
+          "bias20": -0.05334904072702806,
+          "stop": false,
+          "reason": "跌深反彈：MA20 乖離 -5.33%",
+          "buy_zone": [
+            44.78,
+            45.0
+          ],
+          "sell_zone": [
+            45.0,
+            45.22
+          ]
+        },
+        "premarket": {
+          "date": "2026-12-15",
+          "ready": true,
+          "reason": "隔夜中性，維持預計價區",
+          "score": -0.954926098029395,
+          "components": {
+            "^SOX": {
+              "change_pct": -3.07331760583055,
+              "close": 8886.083008,
+              "available_at": "2026-12-15T05:00:00+08:00"
+            },
+            "^GSPC": {
+              "change_pct": -1.1546544294947725,
+              "close": 6984.580078,
+              "available_at": "2026-12-15T05:00:00+08:00"
+            },
+            "TSM": {
+              "change_pct": 2.0693242438375226,
+              "close": 330.970001,
+              "available_at": "2026-12-12T05:00:00+08:00"
+            }
+          },
+          "buy_zone": [
+            44.78,
+            45.0
+          ],
+          "sell_zone": [
+            45.0,
+            45.22
+          ]
+        },
+        "decision": {
+          "side": "觀望",
+          "reason": "三段條件未同時符合，維持現金或原持倉",
+          "price": 43.61
+        },
+        "bar": {
+          "open": 44.12,
+          "high": 44.12,
+          "low": 43.6,
+          "close": 43.61,
+          "timestamp": 1797296400,
+          "date": "2026-12-15",
+          "time": "09:00",
+          "available_at": "2026-12-15T09:30:00+08:00"
+        }
+      },
+      "signal_date": "2026-12-11",
+      "side": "買"
     }
   ],
   "fills": [],
   "position": null,
   "summary": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "cash": 60000.0,
     "market_value": 0.0,
     "assets": 60000.0,
@@ -7990,6 +8069,15 @@
       "realized_pnl": 0.0,
       "unrealized_pnl": 0.0,
       "dividends": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "cash": 60000.0,
+      "market_value": 0.0,
+      "assets": 60000.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "dividends": 0.0
     }
   ],
   "sessions": [
@@ -8049,7 +8137,7 @@
         "price": 46.0
       },
       "bar": {
-        "open": 47.25,
+        "open": 47.15,
         "high": 47.25,
         "low": 45.85,
         "close": 46.0,
@@ -8388,6 +8476,72 @@
         "time": "09:00",
         "available_at": "2026-12-14T09:30:00+08:00"
       }
+    },
+    {
+      "date": "2026-12-15",
+      "close": {
+        "date": "2026-12-11",
+        "side": "買",
+        "type": "反彈",
+        "bias": "偏多",
+        "bias20": -0.05334904072702806,
+        "stop": false,
+        "reason": "跌深反彈：MA20 乖離 -5.33%",
+        "buy_zone": [
+          44.78,
+          45.0
+        ],
+        "sell_zone": [
+          45.0,
+          45.22
+        ]
+      },
+      "premarket": {
+        "date": "2026-12-15",
+        "ready": true,
+        "reason": "隔夜中性，維持預計價區",
+        "score": -0.954926098029395,
+        "components": {
+          "^SOX": {
+            "change_pct": -3.07331760583055,
+            "close": 8886.083008,
+            "available_at": "2026-12-15T05:00:00+08:00"
+          },
+          "^GSPC": {
+            "change_pct": -1.1546544294947725,
+            "close": 6984.580078,
+            "available_at": "2026-12-15T05:00:00+08:00"
+          },
+          "TSM": {
+            "change_pct": 2.0693242438375226,
+            "close": 330.970001,
+            "available_at": "2026-12-12T05:00:00+08:00"
+          }
+        },
+        "buy_zone": [
+          44.78,
+          45.0
+        ],
+        "sell_zone": [
+          45.0,
+          45.22
+        ]
+      },
+      "decision": {
+        "side": "觀望",
+        "reason": "三段條件未同時符合，維持現金或原持倉",
+        "price": 43.61
+      },
+      "bar": {
+        "open": 44.12,
+        "high": 44.12,
+        "low": 43.6,
+        "close": 43.61,
+        "timestamp": 1797296400,
+        "date": "2026-12-15",
+        "time": "09:00",
+        "available_at": "2026-12-15T09:30:00+08:00"
+      }
     }
   ],
   "timeline": {
@@ -8409,20 +8563,20 @@
       ]
     },
     "premarket": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "ready": true,
-      "reason": "隔夜偏強，賣價區上調 0.5%，買進較積極",
-      "score": 2.4001686885344364,
+      "reason": "隔夜中性，維持預計價區",
+      "score": -0.954926098029395,
       "components": {
         "^SOX": {
-          "change_pct": 4.239815356907783,
-          "close": 9167.839844,
-          "available_at": "2026-12-12T05:00:00+08:00"
+          "change_pct": -3.07331760583055,
+          "close": 8886.083008,
+          "available_at": "2026-12-15T05:00:00+08:00"
         },
         "^GSPC": {
-          "change_pct": 0.2781509087335543,
-          "close": 7066.169922,
-          "available_at": "2026-12-12T05:00:00+08:00"
+          "change_pct": -1.1546544294947725,
+          "close": 6984.580078,
+          "available_at": "2026-12-15T05:00:00+08:00"
         },
         "TSM": {
           "change_pct": 2.0693242438375226,
@@ -8435,16 +8589,16 @@
         45.0
       ],
       "sell_zone": [
-        45.22,
-        45.45
+        45.0,
+        45.22
       ]
     },
     "decision": {
       "side": "觀望",
       "reason": "三段條件未同時符合，維持現金或原持倉",
-      "price": 45.22
+      "price": 43.61
     },
-    "target_date": "2026-12-14",
+    "target_date": "2026-12-15",
     "active": "open"
   },
   "stage": "all"
