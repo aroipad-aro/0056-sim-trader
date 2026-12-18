@@ -2,14 +2,6 @@
   "source": "Yahoo Finance chart API",
   "prices": [
     {
-      "date": "2024-12-17",
-      "open": 36.56,
-      "high": 36.57,
-      "low": 36.48,
-      "close": 36.48,
-      "volume": 39000102
-    },
-    {
       "date": "2024-12-18",
       "open": 36.48,
       "high": 36.8,
@@ -3890,12 +3882,12 @@
       "volume": 72800751
     },
     {
-      "date": "2026-12-17",
-      "open": 44.75,
-      "high": 45.31,
-      "low": 44.67,
-      "close": 45.31,
-      "volume": 37302709
+      "date": "2026-12-18",
+      "open": 46.06,
+      "high": 46.1,
+      "low": 44.96,
+      "close": 44.97,
+      "volume": 37129910
     }
   ],
   "dividends": [
